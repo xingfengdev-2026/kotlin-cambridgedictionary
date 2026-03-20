@@ -204,7 +204,17 @@
         android:textSize="15sp"
         android:visibility="gone" />
 
-        <LinearLayout
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/openInBrowserButton"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="8dp"
+        android:text="@string/open_in_browser"
+        android:visibility="gone" />
+
+    <LinearLayout
         android:id="@+id/resultCard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -307,7 +317,7 @@
             android:textColor="@color/text_secondary"
             android:textSize="14sp"
             android:visibility="gone" />
-        </LinearLayout>
+    </LinearLayout>
 
     </LinearLayout>
 

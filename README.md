@@ -1,6 +1,6 @@
 # Cambridge Dictionary APK
 
-This Android app wraps the Cambridge English-Chinese Traditional dictionary in an in-app `WebView` so you can search meanings and pronunciations without leaving the APK.
+This Android app fetches and parses the Cambridge English-Chinese Traditional dictionary directly in a native Android screen so you can search meanings and pronunciations without leaving the APK.
 
 ## Features
 
@@ -9,6 +9,7 @@ This Android app wraps the Cambridge English-Chinese Traditional dictionary in a
 - Save recent searches automatically
 - Favorite common words
 - Browse with in-app back, forward, and refresh controls
+- Open the current word in your external browser if Cambridge blocks an in-app fetch
 
 ## Open In Android Studio
 
@@ -37,5 +38,6 @@ The debug APK will be generated under `app/build/outputs/apk/debug/`.
 ## Notes
 
 - The app depends on `https://dictionary.cambridge.org` being reachable.
-- Audio playback behavior is controlled by Cambridge's mobile site inside Android `WebView`.
-- If Cambridge changes the site markup, the app still works because it loads the official page directly instead of scraping content.
+- If Cambridge temporarily blocks or rate-limits the direct fetch, the app can fall back to the system browser for the current word.
+- Audio playback is handled natively from Cambridge's audio URLs.
+- If Cambridge changes the site markup, the parser may need to be updated.

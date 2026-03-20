@@ -25,6 +25,8 @@
     <string name="definitions">Definitions</string>
     <string name="play_uk_audio">Play UK audio</string>
     <string name="play_us_audio">Play US audio</string>
-    <string name="lookup_failed">Could not load %1$s. Please try again.</string>
+    <string name="lookup_failed">Could not load %1$s here. Try again or open it in your browser.</string>
+    <string name="open_in_browser">Open in browser</string>
+    <string name="no_browser_found">No browser app found.</string>
     <string name="no_audio">No audio found for this word.</string>
 </resources>

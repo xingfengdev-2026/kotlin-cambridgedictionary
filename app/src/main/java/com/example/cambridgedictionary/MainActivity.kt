@@ -1,8 +1,11 @@
 package com.example.cambridgedictionary
 
+import android.content.ActivityNotFoundException
 import android.content.ClipDescription
 import android.content.ClipboardManager
+import android.content.Intent
 import android.media.AudioManager
+import android.net.Uri
 import android.os.Bundle
 import android.view.KeyEvent
 import android.view.View
@@ -33,6 +36,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var progressBar: ProgressBar
     private lateinit var resultCard: View
     private lateinit var emptyState: TextView
+    private lateinit var openInBrowserButton: Button
     private lateinit var headwordText: TextView
     private lateinit var ukIpaText: TextView
     private lateinit var usIpaText: TextView
@@ -99,6 +103,7 @@ class MainActivity : AppCompatActivity() {
         progressBar = findViewById(R.id.progressBar)
         resultCard = findViewById(R.id.resultCard)
         emptyState = findViewById(R.id.emptyState)
+        openInBrowserButton = findViewById(R.id.openInBrowserButton)
         headwordText = findViewById(R.id.headwordText)
         ukIpaText = findViewById(R.id.ukIpaText)
         usIpaText = findViewById(R.id.usIpaText)
@@ -150,6 +155,9 @@ class MainActivity : AppCompatActivity() {
         }
         findViewById<View>(R.id.clipboardDismissButton).setOnClickListener {
             clipboardBanner.isVisible = false
+        }
+        openInBrowserButton.setOnClickListener {
+            currentWord?.let(::openInBrowser)
         }
 
         playUkButton.setOnClickListener {
@@ -208,6 +216,7 @@ class MainActivity : AppCompatActivity() {
         }
         showLoading(true)
         emptyState.isVisible = false
+        openInBrowserButton.isVisible = false
 
         thread {
             val result = repository.lookup(word)
@@ -217,15 +226,13 @@ class MainActivity : AppCompatActivity() {
                     currentEntry = entry
                     renderEntry(entry)
                     updateFavoriteIcon()
+                    openInBrowserButton.isVisible = false
                     thread {
                         audioCache.preload(entry.ukAudioUrl)
                         audioCache.preload(entry.usAudioUrl)
                     }
                 }.onFailure {
-                    currentEntry = null
-                    resultCard.isVisible = false
-                    emptyState.isVisible = true
-                    emptyState.text = getString(R.string.lookup_failed, word)
+                    showLookupFailure(word)
                 }
             }
         }
@@ -254,6 +261,23 @@ class MainActivity : AppCompatActivity() {
     private fun showLoading(loading: Boolean) {
         progressBar.isVisible = loading
         resultCard.isVisible = !loading && currentEntry != null
+    }
+
+    private fun showLookupFailure(word: String) {
+        currentEntry = null
+        resultCard.isVisible = false
+        emptyState.isVisible = true
+        emptyState.text = getString(R.string.lookup_failed, word)
+        openInBrowserButton.isVisible = true
+    }
+
+    private fun openInBrowser(word: String) {
+        val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(repository.buildLookupUrl(word)))
+        try {
+            startActivity(browserIntent)
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(this, R.string.no_browser_found, Toast.LENGTH_SHORT).show()
+        }
     }
 
     private fun ensureAudibleVolume() {

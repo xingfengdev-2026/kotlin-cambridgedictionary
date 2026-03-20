@@ -10,10 +10,14 @@ class CambridgeRepository(
     private val parser: CambridgeParser = CambridgeParser()
 ) {
 
+    fun buildLookupUrl(word: String): String {
+        val encodedWord = URLEncoder.encode(word, StandardCharsets.UTF_8.toString())
+        return "$BASE_URL$encodedWord"
+    }
+
     fun lookup(word: String): Result<DictionaryEntry> {
         return runCatching {
-            val encodedWord = URLEncoder.encode(word, StandardCharsets.UTF_8.toString())
-            val url = URL("$BASE_URL$encodedWord")
+            val url = URL(buildLookupUrl(word))
             val connection = (url.openConnection() as HttpURLConnection).apply {
                 requestMethod = "GET"
                 connectTimeout = 15000
