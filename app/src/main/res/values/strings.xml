@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CamWord</string>
+    <string name="search_hint">Type an English word</string>
+    <string name="search">Search</string>
+    <string name="paste">Paste</string>
+    <string name="toggle_favorite">Toggle favorite</string>
+    <string name="history">Recent words</string>
+    <string name="favorites">Favorites</string>
+    <string name="no_history">Search history will appear here.</string>
+    <string name="no_favorites">Tap the star to save a word.</string>
+    <string name="back">Back</string>
+    <string name="forward">Forward</string>
+    <string name="refresh">Refresh</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="empty_word_message">Enter a word first.</string>
+    <string name="clipboard_invalid_message">Clipboard does not contain a valid English word.</string>
+    <string name="clipboard_detected">Clipboard word detected: %1$s</string>
+    <string name="favorite_added">Saved %1$s to favorites.</string>
+    <string name="favorite_removed">Removed %1$s from favorites.</string>
+    <string name="delete_history_message">Remove %1$s from recent history?</string>
+    <string name="delete_favorite_message">Remove %1$s from favorites?</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="definitions">Definitions</string>
+    <string name="play_uk_audio">Play UK audio</string>
+    <string name="play_us_audio">Play US audio</string>
+    <string name="lookup_failed">Could not load %1$s. Please try again.</string>
+    <string name="no_audio">No audio found for this word.</string>
+</resources>

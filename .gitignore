@@ -1,0 +1,15 @@
+.gradle/
+.idea/
+build/
+app/build/
+local.properties
+*.iml
+*.apk
+captures/
+
+# Local debugging assets
+audio_test_screen.png
+screen*.png
+
+# Windows oddities
+NUL

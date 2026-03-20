@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.CambridgeDictionary" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/seed</item>
+        <item name="colorSecondary">@color/seed</item>
+        <item name="colorPrimaryContainer">@color/chip_background</item>
+        <item name="colorSecondaryContainer">@color/banner_background</item>
+        <item name="android:windowBackground">@color/surface</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/surface</item>
+    </style>
+</resources>
